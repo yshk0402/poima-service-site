@@ -31,9 +31,14 @@
       const value = current.searchParams.get(name);
       if (value && /^[\p{L}\p{N}_. ~-]{1,100}$/u.test(value)) page.searchParams.set(name, value);
     }
+    // GA can read the address directly when its automatic page view starts.
+    const visible = new URL(page);
+    if (['#top', '#about', '#how', '#gift', '#footer', '#brand-footer', '#topic-cards', '#analytics-settings'].includes(current.hash)) visible.hash = current.hash;
+    if (visible.href !== current.href) history.replaceState(history.state, '', visible.href);
     let referrer = '';
     if (/^https?:\/\//i.test(document.referrer)) referrer = new URL(document.referrer).origin + '/';
     tag('consent', 'default', consent);
+    tag('set', { page_location: page.href, page_referrer: referrer });
     tag('js', new Date());
     tag('config', measurement, {
       page_location: page.href, page_referrer: referrer, page_title: document.title,
@@ -54,7 +59,9 @@
     }
     enabled = false;
     for (const name of ['_ga', '_ga_' + measurement.slice(2)]) {
-      document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+      const expired = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=' + location.hostname;
     }
   }
 
