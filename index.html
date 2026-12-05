@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1c6eaa">
-  <meta name="description" content="試合の結果や話題のニュースを、無料のチケットで予想。ポイマは、的中で貯めたポイントをえらべるPayに交換できるポイ活アプリです。">
+  <meta name="description" content="試合の結果や話題のニュースを、無料のチケットで予想。ポイマは、的中で貯めたポイントをデジタルギフトに交換できるポイ活アプリです。">
   <title>ポイマ｜予想で楽しむポイ活アプリ</title>
   <link rel="canonical" href="https://poima.app/">
   <meta name="referrer" content="strict-origin">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=deck-speed">
+  <link rel="stylesheet" href="style.css?v=walk-05">
 </head>
 <body>
 <a class="skip" href="#about">本文へ</a>
@@ -78,49 +78,19 @@
   </section>
   <section class="page how" id="how" aria-labelledby="how-title">
     <h2 id="how-title">ポイマの遊び方</h2>
-    <ol class="steps">
-      <li class="step collect">
-        <button class="step-art" type="button" data-screen="pack" data-src="assets/app-home-20261202.webp" aria-label="デイリーパックの入口をホーム画面で見る" aria-haspopup="dialog">
-          <img class="step-photo" src="assets/studio-pack.webp" width="1250" height="938" loading="lazy" alt="ポイマの銀色のパックからチケットを取り出す">
-        </button>
-        <div class="step-copy">
-          <span class="step-number">STEP 01</span>
-          <h3>チケットを集める</h3>
-          <p>毎日1回、無料のパックを開けよう。中のカードをめくると、もらえるチケットの枚数がわかります。</p>
-        </div>
-      </li>
-      <li class="step predict">
-        <button class="step-art" type="button" data-screen="prediction" data-src="assets/screen-vote-entry.webp" aria-label="予想画面を拡大" aria-haspopup="dialog">
-          <img class="step-photo" src="assets/studio-vote.webp" width="1250" height="938" loading="lazy" alt="雨と晴れの予測券から「降る」を選ぶ">
-        </button>
-        <div class="step-copy">
-          <span class="step-number">STEP 02</span>
-          <h3>お題を選んで予想する</h3>
-          <p>「雨が降る」と思ったら「降る」を選択。チケット1枚から参加できます。</p>
-        </div>
-      </li>
-      <li class="step receive">
-        <button class="step-art" type="button" data-screen="receipt" data-src="assets/screen-received-balances.webp" aria-label="的中報酬を受け取った画面を拡大" aria-haspopup="dialog">
-          <img class="step-photo" src="assets/studio-reward.webp" width="1250" height="938" loading="lazy" alt="的中印を押した予測券とポイント">
-        </button>
-        <div class="step-copy">
-          <span class="step-number">STEP 03</span>
-          <h3>的中報酬を受け取る</h3>
-          <p>当たった人たちで報酬を山分け。ギフトにしたいときはポイント、次の予想に使うならチケットで受け取れます。</p>
-        </div>
-      </li>
-      <li class="step exchange" id="gift">
-        <button class="step-art" type="button" data-screen="exchange" data-src="assets/app-exchange.webp" aria-label="ギフト交換のアプリ画面を見る" aria-haspopup="dialog">
-          <img class="step-photo" src="assets/studio-gift.webp" width="1250" height="938" loading="lazy" alt="えらべるPayのギフトを表現した箱">
-        </button>
-        <div class="step-copy">
-          <span class="step-number">STEP 04</span>
-          <h3>ギフトに交換する</h3>
-          <p>5,000ptで500円分のえらべるPayに交換。ラインナップから好きなギフトを選べます。</p>
-        </div>
-      </li>
+    <div class="walkthrough">
+    <ol class="walk-steps" aria-label="操作を選んで再生">
+      <li><button class="walk-step" type="button" data-demo="pack" aria-controls="walk-display" aria-pressed="true"><span class="walk-count">01</span><span><strong>チケットを集める</strong><span class="walk-description">毎日1回、無料のパックを開封。5枚のカードをめくって、予想に使えるチケットを集めよう。</span></span></button></li>
+      <li><button class="walk-step" type="button" data-demo="predict" aria-controls="walk-display" aria-pressed="false"><span class="walk-count">02</span><span><strong>お題を選んで予想する</strong><span class="walk-description">みんなの予想を見て、自分の答えを選択。使うチケットの枚数を決めたら、1枚から参加できます。</span></span></button></li>
+      <li><button class="walk-step" type="button" data-demo="receive" aria-controls="walk-display" aria-pressed="false"><span class="walk-count">03</span><span><strong>的中報酬を受け取る</strong><span class="walk-description">予想が当たったら、参加履歴で結果を確認。ギフトに使うポイントか、次の予想に使うチケットを選んで受け取れます。</span></span></button></li>
+      <li><button class="walk-step" type="button" data-demo="gift" aria-controls="walk-display" aria-pressed="false" id="gift"><span class="walk-count">04</span><span><strong>ギフトに交換する</strong><span class="walk-description">貯めた5,000ポイントを500円分のデジタルギフトに。交換したい金額を選んで申し込めます。</span></span></button></li>
     </ol>
-    <p class="source-note">カードを押すと、開発版のアプリ画面が見られます。</p>
+    <figure class="walk-display" id="walk-display">
+      <img id="walk-phone" src="assets/howto/pack.webp" width="422" height="796" loading="lazy" alt="ノッチ付きiPhoneでデイリーパックを開封する操作例">
+      <figcaption aria-live="polite" id="walk-caption">デイリーパックを開封する操作例</figcaption>
+      <button id="walk-play" type="button" hidden>再生</button>
+    </figure>
+    </div>
   </section>
 </main>
 <footer id="footer">
@@ -131,7 +101,7 @@
       <details><summary>参加した予想の結果はどこで確認できますか？</summary><p>「参加履歴」の「結果」でご確認いただけます。的中した場合は、ご自身の予測券をタップして報酬をお受け取りください。</p></details>
       <details><summary>予想が的中すると、何ポイント受け取れますか？</summary><p>お題に集まったチケット1枚につき1ポイントを、的中した方で山分けします。お受け取りいただけるポイントは、的中した方が使ったチケットの総枚数に占める、ご自身の枚数の割合で決まります。</p></details>
       <details><summary>予想が外れた場合はどうなりますか？</summary><p>報酬は0ポイントとなり、使用したチケットは戻りません。お題が中止・不成立になった場合は、使用したチケットをお返しします。</p></details>
-      <details><summary>交換したギフトはどのように利用できますか？</summary><p>マイページの「ポイントを交換する」からお手続きください。交換完了後に「ギフトを開く」をタップすると、えらべるPayの画面でお好きなギフトをお選びいただけます。</p></details>
+      <details><summary>交換したギフトはどのように利用できますか？</summary><p>マイページの「ギフト交換」から交換する金額を選びます。交換完了後に「ギフトを開く」をタップすると、受取画面からお好きなギフトを選べます。</p></details>
     </div>
     <div class="footer-contact">
       <h3>お問い合わせ</h3>
@@ -151,7 +121,7 @@
       <nav class="footer-index" aria-label="フッターナビゲーション">
         <a href="#about"><span>お題</span><img src="assets/deck-pitch.webp" alt=""><i aria-hidden="true">↗</i></a>
         <a href="#how"><span>遊び方</span><img src="assets/studio-pack.webp" alt=""><i aria-hidden="true">↗</i></a>
-        <a href="#gift"><span>ギフト交換</span><img src="assets/studio-gift.webp" alt=""><i aria-hidden="true">↗</i></a>
+        <a href="#gift"><span>ギフト交換</span><img src="assets/howto/gift-card.webp" alt=""><i aria-hidden="true">↗</i></a>
       </nav>
       <a class="footer-company" href="https://www.fieldx.site/">運営会社 <span aria-hidden="true">↗</span></a>
       <nav class="footer-guides" aria-label="規約とプライバシー">
@@ -178,6 +148,6 @@
 </aside>
 <script src="analytics.js?v=20261205-2"></script>
 <script src="download.js"></script>
-<script src="site.js?v=deck-speed"></script>
+<script src="site.js?v=walk-05"></script>
 </body>
 </html>

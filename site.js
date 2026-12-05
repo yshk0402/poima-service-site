@@ -2,26 +2,15 @@ if (new URLSearchParams(location.search).get('hero') === 'clean') {
   document.querySelector('#coast-scene').setAttribute('href', 'assets/iphone-coast-clean.webp');
 }
 
-const screens = {
-  home: ['ポイマのホーム', '開発版のホーム画面です。カテゴリから気になるお題を選べます。'],
-  pack: ['デイリーパック', 'ホームの「デイリーパック」から開封できます。'],
-  prediction: ['予想のお題', '答えを選んだら、予想に使うチケットの枚数を決めます。'],
-  receipt: ['的中報酬の受け取り', 'ポイントで受け取ると、受け取った分がポイント残高に加わります。'],
-  exchange: ['ポイント交換', 'ポイマの10ptがギフト額面1円分に相当します。交換先の商品と必要ポイントは、受け取ったギフトの画面で確認できます。']
-};
-const screenDialog = document.querySelector('#screen-dialog');
-document.querySelectorAll('[data-screen]').forEach(button => {
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    const key = button.dataset.screen;
-    const [title, description] = screens[key];
-    document.querySelector('#screen-title').textContent = title;
-    document.querySelector('#screen-description').textContent = description;
-    const image = document.querySelector('#screen-image');
-    image.src = button.dataset.src || button.getAttribute('href') || 'assets/app-' + key + '.webp';
-    image.alt = title + 'のアプリ画面';
-    screenDialog.showModal();
-  });
+const homeScreen = document.querySelector('[data-screen="home"]');
+homeScreen.addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#screen-title').textContent = 'ポイマのホーム';
+  document.querySelector('#screen-description').textContent = '開発版のホーム画面です。カテゴリから気になるお題を選べます。';
+  const image = document.querySelector('#screen-image');
+  image.src = homeScreen.getAttribute('href');
+  image.alt = 'ポイマのホーム画面';
+  document.querySelector('#screen-dialog').showModal();
 });
 
 const deck = document.querySelector('.topic-deck');
@@ -138,3 +127,46 @@ if ('highlights' in CSS && 'Highlight' in window) {
   reducedMotion.addEventListener('change', requestPaint);
   document.fonts.ready.then(requestPaint);
 }
+
+const demoButtons = Array.from(document.querySelectorAll('.walk-step'));
+const demoImage = document.querySelector('#walk-phone');
+const demoDisplay = document.querySelector('#walk-display');
+const demoPlay = document.querySelector('#walk-play');
+const demoCaption = document.querySelector('#walk-caption');
+const smallDemo = matchMedia('(max-width:760px)');
+const demoTitles = {
+  pack: 'デイリーパックを開封する操作例',
+  predict: '答えを選んで参加枚数を決める操作例',
+  receive: '的中した報酬をポイントで受け取る操作例',
+  gift: 'デジタルギフトの交換額を選ぶ操作例'
+};
+let currentDemo = '';
+let playDemo = !reducedMotion.matches;
+let demoVisible = false;
+
+function renderDemo() {
+  const selected = demoButtons.find(button => button.dataset.demo === currentDemo);
+  const playing = playDemo && demoVisible && !document.hidden;
+  const src = 'assets/howto/' + currentDemo + (playing ? '.gif' : '.webp');
+  if (demoImage.getAttribute('src') !== src) demoImage.src = src;
+  demoImage.alt = 'ノッチ付きiPhoneでの' + demoTitles[currentDemo];
+  demoCaption.textContent = smallDemo.matches ? selected.querySelector('.walk-description').textContent : demoTitles[currentDemo];
+  demoPlay.textContent = playDemo ? 'アニメーションを停止' : 'アニメーションを再生';
+}
+
+function selectDemo(key) {
+  currentDemo = key;
+  demoButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.demo === key)));
+  renderDemo();
+}
+demoButtons.forEach(button => button.addEventListener('click', () => selectDemo(button.dataset.demo)));
+function followGiftLink() { selectDemo('gift'); }
+document.querySelectorAll('a[href="#gift"]').forEach(link => link.addEventListener('click', followGiftLink));
+window.addEventListener('hashchange', () => { if (location.hash === '#gift') followGiftLink(); });
+selectDemo(location.hash === '#gift' ? 'gift' : 'pack');
+demoPlay.hidden = false;
+demoPlay.addEventListener('click', () => { playDemo = !playDemo; renderDemo(); });
+reducedMotion.addEventListener('change', () => { playDemo = !reducedMotion.matches; renderDemo(); });
+smallDemo.addEventListener('change', renderDemo);
+document.addEventListener('visibilitychange', renderDemo);
+new IntersectionObserver(([entry]) => { demoVisible = entry.isIntersecting; renderDemo(); }).observe(demoDisplay);
