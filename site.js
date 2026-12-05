@@ -2,26 +2,15 @@ if (new URLSearchParams(location.search).get('hero') === 'clean') {
   document.querySelector('#coast-scene').setAttribute('href', 'assets/iphone-coast-clean.webp');
 }
 
-const screens = {
-  home: ['ポイマのホーム', '開発版のホーム画面です。カテゴリから気になるお題を選べます。'],
-  pack: ['デイリーパック', 'ホームの「デイリーパック」から開封できます。'],
-  prediction: ['予想のお題', '答えを選んだら、予想に使うチケットの枚数を決めます。'],
-  receipt: ['的中報酬の受け取り', 'ポイントで受け取ると、受け取った分がポイント残高に加わります。'],
-  exchange: ['ポイント交換', 'ポイマの10ptがギフト額面1円分に相当します。交換先の商品と必要ポイントは、受け取ったギフトの画面で確認できます。']
-};
-const screenDialog = document.querySelector('#screen-dialog');
-document.querySelectorAll('[data-screen]').forEach(button => {
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    const key = button.dataset.screen;
-    const [title, description] = screens[key];
-    document.querySelector('#screen-title').textContent = title;
-    document.querySelector('#screen-description').textContent = description;
-    const image = document.querySelector('#screen-image');
-    image.src = button.dataset.src || button.getAttribute('href') || 'assets/app-' + key + '.webp';
-    image.alt = title + 'のアプリ画面';
-    screenDialog.showModal();
-  });
+const homeScreen = document.querySelector('[data-screen="home"]');
+homeScreen.addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#screen-title').textContent = 'ポイマのホーム';
+  document.querySelector('#screen-description').textContent = '開発版のホーム画面です。カテゴリから気になるお題を選べます。';
+  const image = document.querySelector('#screen-image');
+  image.src = homeScreen.getAttribute('href');
+  image.alt = 'ポイマのホーム画面';
+  document.querySelector('#screen-dialog').showModal();
 });
 
 const deck = document.querySelector('.topic-deck');
@@ -138,3 +127,28 @@ if ('highlights' in CSS && 'Highlight' in window) {
   reducedMotion.addEventListener('change', requestPaint);
   document.fonts.ready.then(requestPaint);
 }
+
+const phoneDemo = document.querySelector('#phone-demo');
+const phoneImage = document.querySelector('#phone-demo-image');
+let demoOpener;
+
+document.querySelectorAll('.steps .step').forEach(card => {
+  const button = card.querySelector('.step-art');
+  card.addEventListener('click', () => {
+    demoOpener = button;
+    const title = card.querySelector('h3').textContent;
+    phoneDemo.setAttribute('aria-label', title + '・iPhoneでの操作例');
+    phoneImage.alt = title + '操作を示すiPhone';
+    phoneImage.src = button.dataset.gif;
+    phoneDemo.showModal();
+  });
+});
+
+phoneDemo.addEventListener('click', event => {
+  if (event.target === phoneDemo) phoneDemo.close();
+});
+phoneDemo.addEventListener('close', () => {
+  if (phoneDemo.open) return;
+  phoneImage.removeAttribute('src');
+  demoOpener?.focus({ preventScroll: true });
+});
