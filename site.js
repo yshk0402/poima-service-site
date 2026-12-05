@@ -128,32 +128,27 @@ if ('highlights' in CSS && 'Highlight' in window) {
   document.fonts.ready.then(requestPaint);
 }
 
-const stepButtons = document.querySelectorAll('.step-art[data-gif]');
-let playingStep = null;
+const phoneDemo = document.querySelector('#phone-demo');
+const phoneImage = document.querySelector('#phone-demo-image');
+let demoOpener;
 
-function restoreStepPhoto() {
-  if (!playingStep) return;
-  const photo = playingStep.querySelector('.step-photo');
-  photo.src = playingStep.dataset.photo;
-  photo.alt = playingStep.dataset.photoAlt;
-  playingStep.setAttribute('aria-pressed', 'false');
-  playingStep = null;
-}
+document.querySelectorAll('.steps .step').forEach(card => {
+  const button = card.querySelector('.step-art');
+  card.addEventListener('click', () => {
+    demoOpener = button;
+    const title = card.querySelector('h3').textContent;
+    phoneDemo.setAttribute('aria-label', title + '・iPhoneでの操作例');
+    phoneImage.alt = title + '操作を示すiPhone';
+    phoneImage.src = button.dataset.gif;
+    phoneDemo.showModal();
+  });
+});
 
-stepButtons.forEach(button => {
-  const photo = button.querySelector('.step-photo');
-  button.dataset.photo = photo.getAttribute('src');
-  button.dataset.photoAlt = photo.alt;
-  button.addEventListener('click', () => {
-    const wasPlaying = button === playingStep;
-    restoreStepPhoto();
-    if (wasPlaying) return;
-    playingStep = button;
-    button.setAttribute('aria-pressed', 'true');
-    photo.alt = button.getAttribute('aria-label');
-    photo.src = button.dataset.gif;
-  });
-  photo.addEventListener('error', () => {
-    if (playingStep === button) restoreStepPhoto();
-  });
+phoneDemo.addEventListener('click', event => {
+  if (event.target === phoneDemo) phoneDemo.close();
+});
+phoneDemo.addEventListener('close', () => {
+  if (phoneDemo.open) return;
+  phoneImage.removeAttribute('src');
+  demoOpener?.focus({ preventScroll: true });
 });

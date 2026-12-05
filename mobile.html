@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://poima.app/">
   <meta name="referrer" content="strict-origin">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=how-cards-05">
+  <link rel="stylesheet" href="style.css?v=how-phone-modal-05">
 </head>
 <body>
 <a class="skip" href="#about">本文へ</a>
@@ -80,7 +80,7 @@
     <h2 id="how-title">ポイマの遊び方</h2>
     <ol class="steps">
       <li class="step collect">
-        <button class="step-art" type="button" data-gif="assets/howto/pack.gif" aria-label="デイリーパック開封の操作例" aria-pressed="false">
+        <button class="step-art" type="button" data-gif="assets/howto/pack.gif" aria-label="デイリーパック開封の操作例を再生" aria-haspopup="dialog" aria-controls="phone-demo">
           <img class="step-photo" src="assets/studio-pack.webp" width="1250" height="938" loading="lazy" alt="ポイマの銀色のパックからチケットを取り出す">
         </button>
         <div class="step-copy">
@@ -90,7 +90,7 @@
         </div>
       </li>
       <li class="step predict">
-        <button class="step-art" type="button" data-gif="assets/howto/predict.gif" aria-label="予想への参加の操作例" aria-pressed="false">
+        <button class="step-art" type="button" data-gif="assets/howto/predict.gif" aria-label="予想への参加の操作例を再生" aria-haspopup="dialog" aria-controls="phone-demo">
           <img class="step-photo" src="assets/studio-vote.webp" width="1250" height="938" loading="lazy" alt="雨と晴れの予測券から「降る」を選ぶ">
         </button>
         <div class="step-copy">
@@ -100,7 +100,7 @@
         </div>
       </li>
       <li class="step receive">
-        <button class="step-art" type="button" data-gif="assets/howto/receive.gif" aria-label="的中報酬の受取の操作例" aria-pressed="false">
+        <button class="step-art" type="button" data-gif="assets/howto/receive.gif" aria-label="的中報酬の受取の操作例を再生" aria-haspopup="dialog" aria-controls="phone-demo">
           <img class="step-photo" src="assets/studio-reward.webp" width="1250" height="938" loading="lazy" alt="的中印を押した予測券とポイント">
         </button>
         <div class="step-copy">
@@ -110,7 +110,7 @@
         </div>
       </li>
       <li class="step exchange" id="gift">
-        <button class="step-art" type="button" data-gif="assets/howto/gift.gif" aria-label="ギフト交換の操作例" aria-pressed="false">
+        <button class="step-art" type="button" data-gif="assets/howto/gift.gif" aria-label="ギフト交換の操作例を再生" aria-haspopup="dialog" aria-controls="phone-demo">
           <img class="step-photo" src="assets/studio-gift-digital.webp" width="1250" height="938" loading="lazy" alt="オレンジのリボンをかけた箱と500円分のデジタルギフトカード">
         </button>
         <div class="step-copy">
@@ -120,7 +120,7 @@
         </div>
       </li>
     </ol>
-    <p class="source-note">画像の「＋」を押すと操作例が再生されます。もう一度押すと写真に戻ります。</p>
+    <p class="source-note">カードを押すと、iPhoneでの操作例が再生されます。</p>
   </section>
 </main>
 <footer id="footer">
@@ -168,6 +168,19 @@
   <h2 id="download-title">ポイマをダウンロード</h2><p id="download-status"></p>
   <form method="dialog"><button class="pill dark" autofocus>閉じる</button></form>
 </dialog>
+<dialog id="phone-demo" aria-label="iPhoneでの操作例">
+  <svg width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <clipPath id="phone-silhouette" clipPathUnits="objectBoundingBox">
+      <rect x=".0806" y=".0314" width=".839" height=".9372" rx=".1445" ry=".0766"/>
+      <rect x=".0758" y=".1834" width=".015" height=".03" rx=".005" ry=".0025"/>
+      <rect x=".0735" y=".2374" width=".018" height=".0603" rx=".005" ry=".0025"/>
+      <rect x=".0735" y=".3141" width=".018" height=".0603" rx=".005" ry=".0025"/>
+      <rect x=".913" y=".26" width=".016" height=".098" rx=".005" ry=".0025"/>
+    </clipPath>
+  </defs></svg>
+  <img id="phone-demo-image" width="422" height="796" alt="">
+  <form method="dialog"><button type="submit" aria-label="閉じる" autofocus>×</button></form>
+</dialog>
 <dialog id="screen-dialog" aria-labelledby="screen-title">
   <div class="dialog-heading"><h2 id="screen-title"></h2><form method="dialog"><button aria-label="閉じる" autofocus>閉じる</button></form></div>
   <img id="screen-image" alt=""><p id="screen-description"></p>
@@ -178,6 +191,6 @@
 </aside>
 <script src="analytics.js?v=20261205-2"></script>
 <script src="download.js"></script>
-<script src="site.js?v=how-cards-05"></script>
+<script src="site.js?v=how-phone-modal-05"></script>
 </body>
 </html>

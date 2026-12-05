@@ -118,10 +118,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .predict .step-photo { object-position: 52% 42%; }
 .receive .step-photo { object-position: 50% 48%; }
 .exchange .step-photo { object-position: 50% 56%; }
-/* Keep the photo frame in place while its walkthrough plays. */
-.step-art[aria-pressed="true"] { background: #f2f2ee; }
-.step-art[aria-pressed="true"] .step-photo { object-fit: contain; object-position: center; transform: none; }
-.step-art[aria-pressed="true"]::after { content: '×'; }
+.step-copy { cursor: pointer; }
 .step-copy { padding: clamp(16px,1.55vw,24px); }
 .step-number { display: block; color: #475363; font-weight: 700; font-size: .73rem; line-height: 1.4; letter-spacing: .09em; }
 .step h3 { margin: 9px 0; font-size: clamp(1.05rem,1.55vw,1.56rem); line-height: 1.35; letter-spacing: -.045em; }
@@ -287,3 +284,11 @@ dialog p { font-size: 1rem; line-height: 1.7; margin: 14px 0; }
 #analytics-panel a { text-decoration: underline; white-space: nowrap; }
 #analytics-panel div { margin-top: 8px; display: flex; gap: 8px; }
 #analytics-panel button { background: #fff; border: 1px solid #adb4bb; border-radius: 6px; padding: 6px 16px; min-height: 38px; }
+
+/* The walkthrough assets include a studio background outside the handset. */
+#phone-demo { position: fixed; inset: 0; margin: auto; width: min(422px, 96vw, 49dvh); max-width: none; max-height: none; aspect-ratio: 422 / 796; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#phone-demo::backdrop { background: rgb(11 15 22 / 78%); }
+#phone-demo > svg { position: absolute; }
+#phone-demo-image { display: block; width: 100%; height: 100%; clip-path: url(#phone-silhouette); }
+#phone-demo button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: transparent; border: 0; color: white; font: 400 30px/1 system-ui,sans-serif; text-shadow: 0 1px 4px #17212c; cursor: pointer; }
+html:has(#phone-demo[open]) { overflow: hidden; }
