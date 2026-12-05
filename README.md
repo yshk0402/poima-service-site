@@ -1,9 +1,9 @@
-# 公開休止中
+# ポイマ公式サービスページ
 
-2026-11-12、ユーザー指示により https://poima.app/ はオレンジ背景と中央の白いロゴのみのページに切り替えました。index.html、mobile.html、404.htmlを同じ表示にし、CTA・サービス説明・操作デモは読み込みません。
+GitHub Pages で https://poima.app/ を配信しています。スマートフォン用の既存URL /mobile.html も同じページを表示します。一般向けの利用規約は /terms/、プライバシーポリシーは /privacy/ です。招待テスト用の案内は /beta/ 配下にあります。
 
-審査通過後、ユーザーから再公開の指示があるまでこの状態を維持します。
+## 流入元とストアボタンの確認
 
-再公開用の元サイトはGitコミット `ed9de118a0b538bf9469737ca419406f72c90baf` に保存されています。復元時はこのコミットからindex.htmlとmobile.htmlを戻し、休止用404.htmlを削除してください。素材・CSS・JavaScript・CNAME設定は保持しています。
+GA4 の「ポイマ 公式サイト」で「トラフィック獲得」を開き、「セッションの参照元 / メディア」または「セッションのキャンペーン」を選びます。SNSプロフィールや広告の配布URLには媒体・掲載枠ごとにUTMを付けます。例は https://poima.app/?utm_source=x&utm_medium=social&utm_campaign=launch&utm_content=profile です。UTMには個人や会員を識別する値を入れないでください。
 
-作業元のバックアップと検証記録: `output/deployment/service-site-paused-2026-11-12/`
+イベント store_interest_ios と store_interest_android は同意した訪問者によるストアボタンのクリック回数です。現在は配信準備中の案内が開きます。アプリのインストール数はこの計測の対象外です。
