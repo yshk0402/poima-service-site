@@ -128,45 +128,32 @@ if ('highlights' in CSS && 'Highlight' in window) {
   document.fonts.ready.then(requestPaint);
 }
 
-const demoButtons = Array.from(document.querySelectorAll('.walk-step'));
-const demoImage = document.querySelector('#walk-phone');
-const demoDisplay = document.querySelector('#walk-display');
-const demoPlay = document.querySelector('#walk-play');
-const demoCaption = document.querySelector('#walk-caption');
-const smallDemo = matchMedia('(max-width:760px)');
-const demoTitles = {
-  pack: 'デイリーパックを開封する操作例',
-  predict: '答えを選んで参加枚数を決める操作例',
-  receive: '的中した報酬をポイントで受け取る操作例',
-  gift: 'デジタルギフトの交換額を選ぶ操作例'
-};
-let currentDemo = '';
-let playDemo = !reducedMotion.matches;
-let demoVisible = false;
+const stepButtons = document.querySelectorAll('.step-art[data-gif]');
+let playingStep = null;
 
-function renderDemo() {
-  const selected = demoButtons.find(button => button.dataset.demo === currentDemo);
-  const playing = playDemo && demoVisible && !document.hidden;
-  const src = 'assets/howto/' + currentDemo + (playing ? '.gif' : '.webp');
-  if (demoImage.getAttribute('src') !== src) demoImage.src = src;
-  demoImage.alt = 'ノッチ付きiPhoneでの' + demoTitles[currentDemo];
-  demoCaption.textContent = smallDemo.matches ? selected.querySelector('.walk-description').textContent : demoTitles[currentDemo];
-  demoPlay.textContent = playDemo ? 'アニメーションを停止' : 'アニメーションを再生';
+function restoreStepPhoto() {
+  if (!playingStep) return;
+  const photo = playingStep.querySelector('.step-photo');
+  photo.src = playingStep.dataset.photo;
+  photo.alt = playingStep.dataset.photoAlt;
+  playingStep.setAttribute('aria-pressed', 'false');
+  playingStep = null;
 }
 
-function selectDemo(key) {
-  currentDemo = key;
-  demoButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.demo === key)));
-  renderDemo();
-}
-demoButtons.forEach(button => button.addEventListener('click', () => selectDemo(button.dataset.demo)));
-function followGiftLink() { selectDemo('gift'); }
-document.querySelectorAll('a[href="#gift"]').forEach(link => link.addEventListener('click', followGiftLink));
-window.addEventListener('hashchange', () => { if (location.hash === '#gift') followGiftLink(); });
-selectDemo(location.hash === '#gift' ? 'gift' : 'pack');
-demoPlay.hidden = false;
-demoPlay.addEventListener('click', () => { playDemo = !playDemo; renderDemo(); });
-reducedMotion.addEventListener('change', () => { playDemo = !reducedMotion.matches; renderDemo(); });
-smallDemo.addEventListener('change', renderDemo);
-document.addEventListener('visibilitychange', renderDemo);
-new IntersectionObserver(([entry]) => { demoVisible = entry.isIntersecting; renderDemo(); }).observe(demoDisplay);
+stepButtons.forEach(button => {
+  const photo = button.querySelector('.step-photo');
+  button.dataset.photo = photo.getAttribute('src');
+  button.dataset.photoAlt = photo.alt;
+  button.addEventListener('click', () => {
+    const wasPlaying = button === playingStep;
+    restoreStepPhoto();
+    if (wasPlaying) return;
+    playingStep = button;
+    button.setAttribute('aria-pressed', 'true');
+    photo.alt = button.getAttribute('aria-label');
+    photo.src = button.dataset.gif;
+  });
+  photo.addEventListener('error', () => {
+    if (playingStep === button) restoreStepPhoto();
+  });
+});

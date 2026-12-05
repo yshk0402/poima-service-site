@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://poima.app/">
   <meta name="referrer" content="strict-origin">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=walk-05">
+  <link rel="stylesheet" href="style.css?v=how-cards-05">
 </head>
 <body>
 <a class="skip" href="#about">本文へ</a>
@@ -78,19 +78,49 @@
   </section>
   <section class="page how" id="how" aria-labelledby="how-title">
     <h2 id="how-title">ポイマの遊び方</h2>
-    <div class="walkthrough">
-    <ol class="walk-steps" aria-label="操作を選んで再生">
-      <li><button class="walk-step" type="button" data-demo="pack" aria-controls="walk-display" aria-pressed="true"><span class="walk-count">01</span><span><strong>チケットを集める</strong><span class="walk-description">毎日1回、無料のパックを開封。5枚のカードをめくって、予想に使えるチケットを集めよう。</span></span></button></li>
-      <li><button class="walk-step" type="button" data-demo="predict" aria-controls="walk-display" aria-pressed="false"><span class="walk-count">02</span><span><strong>お題を選んで予想する</strong><span class="walk-description">みんなの予想を見て、自分の答えを選択。使うチケットの枚数を決めたら、1枚から参加できます。</span></span></button></li>
-      <li><button class="walk-step" type="button" data-demo="receive" aria-controls="walk-display" aria-pressed="false"><span class="walk-count">03</span><span><strong>的中報酬を受け取る</strong><span class="walk-description">予想が当たったら、参加履歴で結果を確認。ギフトに使うポイントか、次の予想に使うチケットを選んで受け取れます。</span></span></button></li>
-      <li><button class="walk-step" type="button" data-demo="gift" aria-controls="walk-display" aria-pressed="false" id="gift"><span class="walk-count">04</span><span><strong>ギフトに交換する</strong><span class="walk-description">貯めた5,000ポイントを500円分のデジタルギフトに。交換したい金額を選んで申し込めます。</span></span></button></li>
+    <ol class="steps">
+      <li class="step collect">
+        <button class="step-art" type="button" data-gif="assets/howto/pack.gif" aria-label="デイリーパック開封の操作例" aria-pressed="false">
+          <img class="step-photo" src="assets/studio-pack.webp" width="1250" height="938" loading="lazy" alt="ポイマの銀色のパックからチケットを取り出す">
+        </button>
+        <div class="step-copy">
+          <span class="step-number">STEP 01</span>
+          <h3>チケットを集める</h3>
+          <p>毎日1回、無料のパックを開けよう。中のカードをめくると、もらえるチケットの枚数がわかります。</p>
+        </div>
+      </li>
+      <li class="step predict">
+        <button class="step-art" type="button" data-gif="assets/howto/predict.gif" aria-label="予想への参加の操作例" aria-pressed="false">
+          <img class="step-photo" src="assets/studio-vote.webp" width="1250" height="938" loading="lazy" alt="雨と晴れの予測券から「降る」を選ぶ">
+        </button>
+        <div class="step-copy">
+          <span class="step-number">STEP 02</span>
+          <h3>お題を選んで予想する</h3>
+          <p>「雨が降る」と思ったら「降る」を選択。チケット1枚から参加できます。</p>
+        </div>
+      </li>
+      <li class="step receive">
+        <button class="step-art" type="button" data-gif="assets/howto/receive.gif" aria-label="的中報酬の受取の操作例" aria-pressed="false">
+          <img class="step-photo" src="assets/studio-reward.webp" width="1250" height="938" loading="lazy" alt="的中印を押した予測券とポイント">
+        </button>
+        <div class="step-copy">
+          <span class="step-number">STEP 03</span>
+          <h3>的中報酬を受け取る</h3>
+          <p>当たった人たちで報酬を山分け。ギフトにしたいときはポイント、次の予想に使うならチケットで受け取れます。</p>
+        </div>
+      </li>
+      <li class="step exchange" id="gift">
+        <button class="step-art" type="button" data-gif="assets/howto/gift.gif" aria-label="ギフト交換の操作例" aria-pressed="false">
+          <img class="step-photo" src="assets/studio-gift-digital.webp" width="1250" height="938" loading="lazy" alt="オレンジのリボンをかけた箱と500円分のデジタルギフトカード">
+        </button>
+        <div class="step-copy">
+          <span class="step-number">STEP 04</span>
+          <h3>ギフトに交換する</h3>
+          <p>5,000ptで500円分のデジタルギフトに交換。ラインナップから好きなギフトを選べます。</p>
+        </div>
+      </li>
     </ol>
-    <figure class="walk-display" id="walk-display">
-      <img id="walk-phone" src="assets/howto/pack.webp" width="422" height="796" loading="lazy" alt="ノッチ付きiPhoneでデイリーパックを開封する操作例">
-      <figcaption aria-live="polite" id="walk-caption">デイリーパックを開封する操作例</figcaption>
-      <button id="walk-play" type="button" hidden>再生</button>
-    </figure>
-    </div>
+    <p class="source-note">画像の「＋」を押すと操作例が再生されます。もう一度押すと写真に戻ります。</p>
   </section>
 </main>
 <footer id="footer">
@@ -148,6 +178,6 @@
 </aside>
 <script src="analytics.js?v=20261205-2"></script>
 <script src="download.js"></script>
-<script src="site.js?v=walk-05"></script>
+<script src="site.js?v=how-cards-05"></script>
 </body>
 </html>
