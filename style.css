@@ -37,7 +37,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-copy .download-label { font-size: .94rem; font-weight: 650; margin: 14px auto 7px; }
 .hero-copy .store-status { margin: 4px auto 0; font-size: .74rem; line-height: 1.3; }
 .store-badges { display: flex; align-items: center; justify-content: center; gap: clamp(10px,1vw,16px); }
-.store-badges button { border: 0; padding: 0; border-radius: 7px; background: transparent; }
+.store-badges a, .store-badges button { display: inline-block; border: 0; padding: 0; border-radius: 7px; background: transparent; }
 .store-badges img { height: clamp(45px,13vw,56px); width: auto; }
 
 .about { padding-top: clamp(64px,7vw,108px); }
@@ -62,7 +62,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pill { display: inline-block; border: 0; padding: 11px 22px; border-radius: 99px; font-size: .9rem; line-height: 1.5; font-weight: 650; }
 .dark { background: #11151b; color: white; }
 .white { background: white; color: #101b2b; }
-.pill:hover, .store-badges button:hover { filter: brightness(.92); }
+.pill:hover, .store-badges a:hover, .store-badges button:hover { filter: brightness(.92); }
 .topic-deck { width: min(100%, 640px); margin: 0 auto; }
 .deck-stage { position: relative; isolation: isolate; aspect-ratio: 1.12; touch-action: pan-y; user-select: none; }
 .deck-card { position: absolute; inset: 3% 23%; border-radius: clamp(17px, 3vw, 32px); overflow: hidden; box-shadow: 0 12px 30px #15213b24; transition: transform 400ms cubic-bezier(.22,.75,.18,1), box-shadow 350ms; }

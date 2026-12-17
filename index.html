@@ -25,7 +25,7 @@
   <link rel="canonical" href="https://poima.app/">
   <meta name="referrer" content="strict-origin">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=how-phone-modal-05">
+  <link rel="stylesheet" href="style.css?v=store-links-01">
 </head>
 <body>
 <a class="skip" href="#about">本文へ</a>
@@ -57,10 +57,9 @@
     <p>試合もニュースも、無料のチケットで予想。<br>当たったら、貯めたポイントを好きなギフトに。</p>
     <p class="download-label" id="download-label">アプリの無料ダウンロードはこちらから</p>
     <div class="store-badges" role="group" aria-labelledby="download-label">
-      <button type="button" data-platform="Android" aria-haspopup="dialog" aria-controls="download-dialog"><img src="assets/google-play-ja.png" width="646" height="192" alt="Google Play で手に入れよう"></button>
-      <button type="button" data-platform="iOS" aria-haspopup="dialog" aria-controls="download-dialog"><img src="assets/app-store-ja.svg" width="109" height="40" alt="App Store からダウンロード"></button>
+      <a href="https://play.google.com/store/apps/details?id=jp.poima.app" target="_blank" rel="noopener noreferrer" data-platform="Android"><img src="assets/google-play-ja.png" width="646" height="192" alt="Google Play で手に入れよう"></a>
+      <a href="https://apps.apple.com/jp/app/id6835347114" target="_blank" rel="noopener noreferrer" data-platform="iOS"><img src="assets/app-store-ja.svg" width="109" height="40" alt="App Store からダウンロード"></a>
     </div>
-    <p class="store-status">ストア配信準備中</p>
   </div>
 </header>
 <main>
@@ -160,8 +159,8 @@
       <div class="footer-signature">
         <a class="footer-home" href="#top" aria-label="ポイマ トップへ"><img src="assets/footer-wordmark.svg" alt="ポイマ" width="1286" height="367"></a>
         <div class="store-badges footer-badges" role="group" aria-label="アプリの無料ダウンロード">
-      <button type="button" data-platform="Android" aria-haspopup="dialog" aria-controls="download-dialog"><img src="assets/google-play-ja.png" width="646" height="192" alt="Google Play で手に入れよう"></button>
-      <button type="button" data-platform="iOS" aria-haspopup="dialog" aria-controls="download-dialog"><img src="assets/app-store-ja.svg" width="109" height="40" alt="App Store からダウンロード"></button>
+      <a href="https://play.google.com/store/apps/details?id=jp.poima.app" target="_blank" rel="noopener noreferrer" data-platform="Android"><img src="assets/google-play-ja.png" width="646" height="192" alt="Google Play で手に入れよう"></a>
+      <a href="https://apps.apple.com/jp/app/id6835347114" target="_blank" rel="noopener noreferrer" data-platform="iOS"><img src="assets/app-store-ja.svg" width="109" height="40" alt="App Store からダウンロード"></a>
     </div>
       </div>
       <nav class="footer-index" aria-label="フッターナビゲーション">
@@ -179,11 +178,6 @@
     </div>
   </div>
 </footer>
-<dialog id="download-dialog" aria-labelledby="download-title" aria-describedby="download-status">
-  <img src="assets/icon.png" alt="" width="52" height="52">
-  <h2 id="download-title">ポイマをダウンロード</h2><p id="download-status"></p>
-  <form method="dialog"><button class="pill dark" autofocus>閉じる</button></form>
-</dialog>
 <dialog id="phone-demo" aria-label="iPhoneでの操作例">
   <svg width="0" height="0" aria-hidden="true" focusable="false"><defs>
     <clipPath id="phone-silhouette" clipPathUnits="objectBoundingBox">
@@ -206,7 +200,6 @@
   <div><button type="button" data-consent="decline">許可しない</button><button type="button" data-consent="allow">許可する</button></div>
 </aside>
 <script src="analytics.js?v=20261205-2"></script>
-<script src="download.js"></script>
 <script src="site.js?v=how-phone-modal-05"></script>
 </body>
 </html>
